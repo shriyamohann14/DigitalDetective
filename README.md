@@ -6,12 +6,12 @@ An interactive detective-themed educational game that teaches Media and Informat
 
 ## 👥 Team
 
-- Member 1
-- Member 2
-- Member 3
-- Member 4
-- Member 5
-- Member 6
+- Priyanshi Jain
+- Shreya Dwivedi
+- Shreyansh Jain
+- Shriya Mohan
+- Shruti Kumari
+- Tiya Singh
 
 ---
 
@@ -22,8 +22,6 @@ Bureau of Digital Investigations (BDI) is a mobile detective game where players 
 Instead of simply telling players whether something is true or false, the game encourages them to investigate evidence, analyze clues, think critically, and make informed decisions.
 
 The goal is to improve Media and Information Literacy (MIL) through interactive gameplay.
-
----
 
 ## 🎯 Features
 
