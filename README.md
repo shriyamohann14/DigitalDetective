@@ -169,54 +169,155 @@ Merge into main
 
 ---
 
-## 📋 Team Responsibilities
+👥 Team Work Distribution
 
-### Team Lead
-- Project setup
-- Scene management
-- GitHub management
-- UI navigation
-- Final integration
+👤 Shriya Mohan — Core Unity & Integration
+Role: Integrates everyone's work into one complete game.
 
-### UI Team
-- Build screens
-- Buttons
-- Panels
-- Responsive layouts
+Responsibilities
+Maintain the GitHub repository
+Review and merge Pull Requests
+Maintain project structure
+Create and manage Unity scenes
+Connect all UI screens together
+Manage panel navigation
+Final project integration before submission
+Unity Tasks
+Scene setup
+Canvas organization
+UI navigation flow
+Panel switching
+Overall project architecture
+Scripts
+GameManager.cs
+UIManager.cs
+SceneLoader.cs
 
-### Gameplay Team
-- Investigation logic
-- Decision system
-- XP
-- Rewards
+👤 Priyanshi Jain — UI Implementation
+Role: Converts Figma designs into functional Unity UI.
 
-### Story Team
-- Fictional detective cases
-- Learning content
-- Educational explanations
+Responsibilities
+Build all game screens in Unity
+Design responsive layouts
+Create user-friendly interface
+Ensure consistent visual design
+Screens
+Main Menu
+Headquarters
+Mission Board
+Case Brief
+Investigation
+Notebook
+Decision
+Report
+Rewards
+Settings
+UI Elements
+Buttons
+Icons
+Scroll Views
+Progress Bars
+XP Bar
+Panels
+Layout Groups
+Images
+Text (TextMesh Pro)
+Note
 
-### Assets Team
-- Icons
-- Backgrounds
-- Character art
-- UI graphics
+Works only on UI.
+No gameplay programming.
 
-### Testing Team
-- Bug fixes
-- Play testing
-- Firebase (if implemented)
+👤 Shruti Kumari — Gameplay & Investigation Logic
+Role: Develops the game's core mechanics and player interactions.
 
----
+Responsibilities
+Investigation system
+Decision-making mechanics
+XP system
+Progression logic
+Game rules
+Features
+Clue selection
+Evidence checking
+Suspicion Meter
+Decision Buttons
+Score Calculation
+XP Calculation
+Unlock next mission
+Scripts
+InvestigationSystem.cs
+DecisionSystem.cs
+XPSystem.cs
 
-## 📜 Coding Guidelines
+👤 Shreya Dwivedi — Detective Cases & Educational Content
+Role: Creates all educational and game content.
 
-- Use meaningful variable names.
-- Comment important code.
-- Do not modify another member's scripts without informing them.
-- Keep scripts focused on a single responsibility.
-- Avoid duplicate code.
+Responsibilities
 
----
+Create complete detective cases including:
+
+Fictional Headlines
+Articles
+Images
+Evidence
+Clues
+Correct Answers
+Wrong Options
+Explanations
+Learning Cards
+Quiz Questions
+Case Descriptions
+XP Rewards
+Workflow
+Prepare all content in Google Docs or Excel
+Organize each detective case separately
+Content will later be imported into Unity
+
+👤 Tiya Singh — Art & Game Assets
+Role: Creates all visual assets used in the game.
+
+Responsibilities
+
+Design and export:
+
+Game Logo
+Backgrounds
+Detective Character
+Buttons
+Icons
+Evidence Cards
+Badges
+Certificates
+UI Illustrations
+Decorative Graphics
+Tools
+Figma
+Canva
+Adobe Illustrator
+Photoshop
+Output
+
+Export all assets as optimized PNG images for Unity.
+
+👤 Shreyansh Jain — Data Management & Firebase
+Role: Handles game data storage and backend integration.
+
+Responsibilities
+Save player progress
+Store XP
+Track completed missions
+Load detective cases
+Manage local game data
+Firebase integration (if required)
+Leaderboard (optional)
+Scripts
+SaveManager.cs
+CaseLoader.cs
+FirebaseManager.cs
+Technologies
+Firebase
+JSON
+ScriptableObjects
 
 ## 📂 Naming Convention
 
