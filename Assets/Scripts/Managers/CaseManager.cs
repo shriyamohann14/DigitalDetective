@@ -1,16 +1,38 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CaseManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static CaseManager Instance;
+
+    [SerializeField]
+    private List<DetectiveCase> cases = new List<DetectiveCase>();
+
+    private void Awake()
     {
-        
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void AddCase(DetectiveCase detectiveCase)
     {
-        
+        cases.Add(detectiveCase);
+    }
+
+    public DetectiveCase GetCase(int id)
+    {
+        return cases.Find(c => c.id == id);
+    }
+
+    public List<DetectiveCase> GetAllCases()
+    {
+        return cases;
     }
 }
