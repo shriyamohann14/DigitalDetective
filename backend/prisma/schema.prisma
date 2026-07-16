@@ -1,0 +1,281 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PLAYER
+  INSTRUCTOR
+  ADMIN
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+enum ActionType {
+  EVIDENCE_EXAMINED
+  SOURCE_CHECKED
+  EVIDENCE_COMPARED
+  JUSTIFICATION_SUBMITTED
+  HINT_VIEWED
+  NOTE_TAKEN
+}
+
+enum CaseDifficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum EvidenceContentType {
+  TEXT
+  IMAGE
+  DOCUMENT
+}
+
+enum SecurityEventType {
+  LOGIN_FAILURE
+  TOKEN_REUSE_DETECTED
+  RATE_LIMIT_EXCEEDED
+  UNAUTHORIZED_ACCESS_ATTEMPT
+  PASSWORD_RESET_REQUESTED
+}
+
+enum ScoreCategory {
+  SOURCE_VERIFICATION
+  EVIDENCE_COLLECTION
+  CONTEXT_ANALYSIS
+  OBSERVATION_SKILLS
+  CRITICAL_THINKING
+  REASONING_QUALITY
+  VERIFICATION_PROCESS
+  DECISION_JUSTIFICATION
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  displayName   String
+  role          Role      @default(PLAYER)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  lastLoginAt   DateTime?
+
+  settings          UserSettings?
+  sessions          Session[]
+  securityLogs      SecurityLog[]
+  missionAttempts   MissionAttempt[]
+  leaderboardEntry  LeaderboardEntry?
+
+  @@map("users")
+}
+
+model UserSettings {
+  id                  String  @id @default(cuid())
+  userId              String  @unique
+  reducedMotion       Boolean @default(false)
+  highContrast        Boolean @default(false)
+  leaderboardOptOut   Boolean @default(false)
+  emailNotifications  Boolean @default(true)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+model Session {
+  id         String    @id @default(cuid())
+  userId     String
+  userAgent  String?
+  ipAddress  String?
+  createdAt  DateTime  @default(now())
+  revokedAt  DateTime?
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model RefreshToken {
+  id               String    @id @default(cuid())
+  sessionId        String
+  tokenHash        String    @unique
+  previousTokenId  String?
+  issuedAt         DateTime  @default(now())
+  expiresAt        DateTime
+  revokedAt        DateTime?
+
+  session  Session       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  previous RefreshToken? @relation("TokenChain", fields: [previousTokenId], references: [id])
+  next     RefreshToken? @relation("TokenChain")
+
+  @@index([sessionId])
+  @@map("refresh_tokens")
+}
+
+model SecurityLog {
+  id         String             @id @default(cuid())
+  userId     String?
+  eventType  SecurityEventType
+  ipAddress  String?
+  userAgent  String?
+  metadata   Json               @default("{}")
+  createdAt  DateTime           @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([eventType, createdAt])
+  @@map("security_logs")
+}
+
+model Case {
+  id                String          @id @default(cuid())
+  slug              String          @unique
+  title             String
+  synopsis          String
+  difficulty        CaseDifficulty
+  estimatedMinutes  Int
+  isPublished       Boolean         @default(false)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  missions Mission[]
+
+  @@map("cases")
+}
+
+model Mission {
+  id          String   @id @default(cuid())
+  caseId      String
+  order       Int
+  title       String
+  briefing    String
+  ruleSetKey  String
+
+  case             Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  evidenceItems    EvidenceItem[]
+  sourceArtifacts  SourceArtifact[]
+  attempts         MissionAttempt[]
+
+  @@unique([caseId, order])
+  @@map("missions")
+}
+
+model EvidenceItem {
+  id           String               @id @default(cuid())
+  missionId    String
+  key          String
+  title        String
+  description  String
+  contentType  EvidenceContentType
+  contentUrl   String?
+  order        Int
+
+  mission Mission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+
+  @@unique([missionId, key])
+  @@map("evidence_items")
+}
+
+model SourceArtifact {
+  id                    String    @id @default(cuid())
+  missionId             String
+  key                   String
+  name                  String
+  authorName            String?
+  publishDate           DateTime?
+  domain                String?
+  credibilityMetadata   Json      @default("{}")
+  order                 Int
+
+  mission Mission @relation(fields: [missionId], references: [id], onDelete: Cascade)
+
+  @@unique([missionId, key])
+  @@map("source_artifacts")
+}
+
+model MissionAttempt {
+  id                  String         @id @default(cuid())
+  userId              String
+  missionId           String
+  status              AttemptStatus  @default(IN_PROGRESS)
+  startedAt           DateTime       @default(now())
+  submittedAt         DateTime?
+  justificationText   String?
+
+  user     User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mission  Mission              @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  actions  ActionLogEntry[]
+  report   InvestigationReport?
+
+  @@index([userId, missionId])
+  @@map("mission_attempts")
+}
+
+model ActionLogEntry {
+  id                     String      @id @default(cuid())
+  attemptId              String
+  sequenceNumber         Int
+  actionType             ActionType
+  evidenceItemId         String?
+  secondEvidenceItemId   String?
+  sourceArtifactId       String?
+  payload                Json        @default("{}")
+  createdAt              DateTime    @default(now())
+
+  attempt MissionAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, sequenceNumber])
+  @@map("action_log_entries")
+}
+
+model InvestigationReport {
+  id              String    @id @default(cuid())
+  attemptId       String    @unique
+  aggregateScore  Int
+  engineVersion   String
+  generatedAt     DateTime  @default(now())
+
+  attempt        MissionAttempt   @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  categoryScores CategoryScore[]
+
+  @@map("investigation_reports")
+}
+
+model CategoryScore {
+  id        String         @id @default(cuid())
+  reportId  String
+  category  ScoreCategory
+  score     Int
+  feedback  String
+
+  report InvestigationReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@unique([reportId, category])
+  @@map("category_scores")
+}
+
+model LeaderboardEntry {
+  id                  String    @id @default(cuid())
+  userId              String    @unique
+  bestAggregateScore  Int
+  attemptsCompleted   Int       @default(0)
+  updatedAt           DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("leaderboard_entries")
+}
