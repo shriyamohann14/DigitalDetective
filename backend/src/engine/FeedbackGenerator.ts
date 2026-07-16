@@ -7,7 +7,9 @@ import type { RuleResult } from "./EngineTypes";
  * Pure lookup-and-join — see 08-Rule-Engine.md §7.
  */
 export function generateFeedback(_category: ScoreCategory, results: RuleResult[]): string {
-  if (results.length === 0) return "No specific feedback available for this category.";
+  if (results.length === 0) {
+    return "No specific feedback available for this category.";
+  }
   return results
     .filter((r) => r.maxPoints > 0) // exclude informational-only rules like minimumEffortGateRule
     .map(feedbackForRule)

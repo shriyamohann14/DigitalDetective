@@ -88,7 +88,12 @@ export const confusableEvidenceComparisonRule: Rule = (ctx) => {
   const keyById = new Map(ctx.mission.evidenceItems.map((e) => [e.id, e.key]));
   const comparedPairKeys = new Set(
     ctx.actions
-      .filter((a) => a.actionType === ActionType.EVIDENCE_COMPARED && a.evidenceItemId && a.secondEvidenceItemId)
+      .filter(
+        (a) =>
+          a.actionType === ActionType.EVIDENCE_COMPARED &&
+          a.evidenceItemId &&
+          a.secondEvidenceItemId,
+      )
       .map((a) => {
         const k1 = keyById.get(a.evidenceItemId as string);
         const k2 = keyById.get(a.secondEvidenceItemId as string);
@@ -119,7 +124,8 @@ export const contextDateCheckRule: Rule = (ctx) => {
     .map((id) => ctx.mission.sourceArtifacts.find((s) => s.id === id))
     .filter((s) => s && s.credibilityMetadata["publishDateAvailable"] !== false).length;
   const totalSources = ctx.mission.sourceArtifacts.length;
-  const points = totalSources === 0 ? maxPoints : Math.round((checkedWithDate / totalSources) * maxPoints);
+  const points =
+    totalSources === 0 ? maxPoints : Math.round((checkedWithDate / totalSources) * maxPoints);
   return {
     ruleId: "contextDateCheckRule",
     category: ScoreCategory.CONTEXT_ANALYSIS,
@@ -163,7 +169,10 @@ export const counterConsiderationRule: Rule = (ctx) => {
 
 export const skepticismMarkerRule: Rule = (ctx) => {
   const maxPoints = 15;
-  const points = ctx.textSignals.hasCounterConsideration || ctx.textSignals.mentionsSourceCount > 0 ? maxPoints : 5;
+  const points =
+    ctx.textSignals.hasCounterConsideration || ctx.textSignals.mentionsSourceCount > 0
+      ? maxPoints
+      : 5;
   return {
     ruleId: "skepticismMarkerRule",
     category: ScoreCategory.CRITICAL_THINKING,
@@ -185,7 +194,9 @@ export const minimumEffortGateRule: Rule = (ctx) => {
     category: ScoreCategory.EVIDENCE_COLLECTION,
     points: passed ? 0 : 0,
     maxPoints: 0,
-    trace: passed ? "Minimum effort threshold met" : "Below minimum effort threshold — category scores capped",
+    trace: passed
+      ? "Minimum effort threshold met"
+      : "Below minimum effort threshold — category scores capped",
   };
 };
 

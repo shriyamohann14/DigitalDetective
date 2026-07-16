@@ -5,44 +5,37 @@
   "description": "Backend API for the Digital Detective investigation platform.",
   "license": "MIT",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.0.0 <23"
   },
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "dev:debug": "tsx watch --inspect src/server.ts",
-
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
-
     "clean": "rimraf dist",
-
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-
     "typecheck": "tsc --noEmit",
-
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-
     "prisma:generate": "prisma generate",
+    "prisma:validate": "prisma validate",
+    "prisma:format": "prisma format",
+    "prisma:push": "prisma db push",
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
+    "prisma:reset": "prisma migrate reset",
     "prisma:studio": "prisma studio",
     "prisma:seed": "tsx prisma/seed.ts",
-    "prisma:reset": "prisma migrate reset",
-
     "check": "npm-run-all prisma:generate format:check lint typecheck test",
-
     "fix": "npm-run-all format lint:fix",
-
     "verify": "npm-run-all clean prisma:generate build format:check lint typecheck test",
-
-    "prepare": "prisma generate"
+    "prepare": "prisma generate",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

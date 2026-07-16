@@ -18,9 +18,9 @@
 
 # Revision History
 
-| Version | Date | Author | Description |
-|----------|------|--------|-------------|
-| 1.0.0 | July 2026 | Digital Detective Team | Initial Release |
+| Version | Date      | Author                 | Description     |
+| ------- | --------- | ---------------------- | --------------- |
+| 1.0.0   | July 2026 | Digital Detective Team | Initial Release |
 
 ---
 
@@ -83,13 +83,13 @@ Examples
 
 ## HTTP Methods
 
-| Method | Purpose |
-|----------|----------|
-| GET | Retrieve resources |
-| POST | Create resources |
-| PUT | Replace resources |
-| PATCH | Update resources |
-| DELETE | Remove resources |
+| Method | Purpose            |
+| ------ | ------------------ |
+| GET    | Retrieve resources |
+| POST   | Create resources   |
+| PUT    | Replace resources  |
+| PATCH  | Update resources   |
+| DELETE | Remove resources   |
 
 ---
 
@@ -192,10 +192,10 @@ Only authorized requests proceed to business logic.
 
 ## User Roles
 
-| Role | Permissions |
-|------|-------------|
-| Player | Gameplay and personal data |
-| Administrator | Content management |
+| Role          | Permissions                |
+| ------------- | -------------------------- |
+| Player        | Gameplay and personal data |
+| Administrator | Content management         |
 
 ---
 
@@ -413,66 +413,66 @@ This consistency simplifies frontend integration.
 
 ## Authentication
 
-| Method | Endpoint | Authentication |
-|---------|----------|----------------|
-| POST | /auth/register | Public |
-| POST | /auth/login | Public |
-| POST | /auth/refresh | Public |
-| POST | /auth/logout | Authenticated |
+| Method | Endpoint       | Authentication |
+| ------ | -------------- | -------------- |
+| POST   | /auth/register | Public         |
+| POST   | /auth/login    | Public         |
+| POST   | /auth/refresh  | Public         |
+| POST   | /auth/logout   | Authenticated  |
 
 ---
 
 ## Users
 
-| Method | Endpoint | Authentication |
-|---------|----------|----------------|
-| GET | /users/profile | Authenticated |
-| PATCH | /users/profile | Authenticated |
+| Method | Endpoint       | Authentication |
+| ------ | -------------- | -------------- |
+| GET    | /users/profile | Authenticated  |
+| PATCH  | /users/profile | Authenticated  |
 
 ---
 
 ## Cases
 
-| Method | Endpoint |
-|----------|----------|
-| GET | /cases |
-| GET | /cases/:id |
+| Method | Endpoint   |
+| ------ | ---------- |
+| GET    | /cases     |
+| GET    | /cases/:id |
 
 ---
 
 ## Missions
 
-| Method | Endpoint |
-|----------|----------|
-| GET | /missions/:id |
+| Method | Endpoint      |
+| ------ | ------------- |
+| GET    | /missions/:id |
 
 ---
 
 ## Investigation
 
-| Method | Endpoint |
-|----------|----------|
-| POST | /investigations/start |
-| POST | /investigations/action |
-| POST | /investigations/submit |
-| GET | /investigations/:id/report |
+| Method | Endpoint                   |
+| ------ | -------------------------- |
+| POST   | /investigations/start      |
+| POST   | /investigations/action     |
+| POST   | /investigations/submit     |
+| GET    | /investigations/:id/report |
 
 ---
 
 ## Progress
 
-| Method | Endpoint |
-|----------|----------|
-| GET | /progress |
-| GET | /progress/statistics |
+| Method | Endpoint             |
+| ------ | -------------------- |
+| GET    | /progress            |
+| GET    | /progress/statistics |
 
 ---
 
 ## Leaderboard
 
-| Method | Endpoint |
-|----------|----------|
-| GET | /leaderboard |
+| Method | Endpoint     |
+| ------ | ------------ |
+| GET    | /leaderboard |
 
 ---
 
@@ -896,19 +896,19 @@ Supports pagination.
 
 The API uses standard HTTP status codes.
 
-| Status | Meaning |
-|---------|----------|
-| 200 | Request Successful |
-| 201 | Resource Created |
-| 204 | No Content |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Resource Not Found |
-| 409 | Conflict |
-| 422 | Validation Failed |
-| 429 | Too Many Requests |
-| 500 | Internal Server Error |
+| Status | Meaning               |
+| ------ | --------------------- |
+| 200    | Request Successful    |
+| 201    | Resource Created      |
+| 204    | No Content            |
+| 400    | Bad Request           |
+| 401    | Unauthorized          |
+| 403    | Forbidden             |
+| 404    | Resource Not Found    |
+| 409    | Conflict              |
+| 422    | Validation Failed     |
+| 429    | Too Many Requests     |
+| 500    | Internal Server Error |
 
 ---
 
@@ -916,16 +916,16 @@ The API uses standard HTTP status codes.
 
 Application errors use standardized error codes.
 
-| Code | Description |
-|------|-------------|
-| VALIDATION_ERROR | Invalid request |
-| INVALID_CREDENTIALS | Incorrect login |
-| TOKEN_EXPIRED | Access token expired |
-| INVALID_TOKEN | Invalid JWT |
-| ACCESS_DENIED | Authorization failed |
-| RESOURCE_NOT_FOUND | Resource unavailable |
-| DUPLICATE_RESOURCE | Duplicate data |
-| RATE_LIMIT_EXCEEDED | Too many requests |
+| Code                  | Description             |
+| --------------------- | ----------------------- |
+| VALIDATION_ERROR      | Invalid request         |
+| INVALID_CREDENTIALS   | Incorrect login         |
+| TOKEN_EXPIRED         | Access token expired    |
+| INVALID_TOKEN         | Invalid JWT             |
+| ACCESS_DENIED         | Authorization failed    |
+| RESOURCE_NOT_FOUND    | Resource unavailable    |
+| DUPLICATE_RESOURCE    | Duplicate data          |
+| RATE_LIMIT_EXCEEDED   | Too many requests       |
 | INTERNAL_SERVER_ERROR | Unexpected server error |
 
 ---

@@ -20,9 +20,9 @@
 
 # Revision History
 
-| Version | Date | Author | Description |
-|----------|------|--------|-------------|
-| 1.0.0 | July 2026 | Digital Detective Team | Initial Release |
+| Version | Date      | Author                 | Description     |
+| ------- | --------- | ---------------------- | --------------- |
+| 1.0.0   | July 2026 | Digital Detective Team | Initial Release |
 
 ---
 
@@ -296,27 +296,27 @@ The architecture ensures that every investigation is evaluated consistently whil
 
 The technologies used in Digital Detective were selected based on simplicity, maintainability, security, community support, and suitability for a student project.
 
-| Layer | Technology | Purpose |
-|--------|------------|---------|
-| Frontend | React | Component-based user interface |
-| Build Tool | Vite | Fast development and optimized builds |
-| Language | TypeScript | Type safety and maintainability |
-| Styling | Tailwind CSS | Utility-first responsive design |
-| State Management | Zustand | Lightweight client state management |
-| Backend | Node.js | JavaScript runtime |
-| Framework | Express.js | REST API development |
-| Database | PostgreSQL | Relational data storage |
-| ORM | Prisma | Type-safe database access |
-| Authentication | JWT | Stateless authentication |
-| Password Security | bcrypt | Secure password hashing |
-| Validation | Zod | Runtime request validation |
-| Security | Helmet | Secure HTTP headers |
-| Security | CORS | Cross-origin protection |
-| Security | Rate Limiting | Brute-force prevention |
-| Logging | Pino | Structured logging |
-| Deployment | Vercel | Frontend hosting |
-| Deployment | Render | Backend hosting |
-| Database Hosting | Neon | Managed PostgreSQL |
+| Layer             | Technology    | Purpose                               |
+| ----------------- | ------------- | ------------------------------------- |
+| Frontend          | React         | Component-based user interface        |
+| Build Tool        | Vite          | Fast development and optimized builds |
+| Language          | TypeScript    | Type safety and maintainability       |
+| Styling           | Tailwind CSS  | Utility-first responsive design       |
+| State Management  | Zustand       | Lightweight client state management   |
+| Backend           | Node.js       | JavaScript runtime                    |
+| Framework         | Express.js    | REST API development                  |
+| Database          | PostgreSQL    | Relational data storage               |
+| ORM               | Prisma        | Type-safe database access             |
+| Authentication    | JWT           | Stateless authentication              |
+| Password Security | bcrypt        | Secure password hashing               |
+| Validation        | Zod           | Runtime request validation            |
+| Security          | Helmet        | Secure HTTP headers                   |
+| Security          | CORS          | Cross-origin protection               |
+| Security          | Rate Limiting | Brute-force prevention                |
+| Logging           | Pino          | Structured logging                    |
+| Deployment        | Vercel        | Frontend hosting                      |
+| Deployment        | Render        | Backend hosting                       |
+| Database Hosting  | Neon          | Managed PostgreSQL                    |
 
 ---
 
@@ -338,14 +338,14 @@ Technology selection followed the following principles:
 
 The project is developed by six members with clearly defined responsibilities.
 
-| Member | Role | Primary Responsibility |
-|--------|------|------------------------|
+| Member   | Role                              | Primary Responsibility                              |
+| -------- | --------------------------------- | --------------------------------------------------- |
 | Member 1 | Backend Authentication & Security | Authentication, authorization, middleware, security |
-| Member 2 | Backend API & Database | Prisma, PostgreSQL, REST APIs, persistence |
-| Member 3 | Investigation Engine | Rule Engine, scoring, report generation |
-| Member 4 | Frontend Application | React application, routing, API integration |
-| Member 5 | Frontend UI/UX | Components, responsive design, user experience |
-| Member 6 | Content & Testing | Investigation cases, testing, documentation |
+| Member 2 | Backend API & Database            | Prisma, PostgreSQL, REST APIs, persistence          |
+| Member 3 | Investigation Engine              | Rule Engine, scoring, report generation             |
+| Member 4 | Frontend Application              | React application, routing, API integration         |
+| Member 5 | Frontend UI/UX                    | Components, responsive design, user experience      |
+| Member 6 | Content & Testing                 | Investigation cases, testing, documentation         |
 
 Each member owns a well-defined portion of the system while collaborating through shared interfaces and documented API contracts.
 
@@ -424,14 +424,14 @@ The project delivers the following software components.
 
 The following risks have been identified during project planning.
 
-| Risk | Impact | Mitigation |
-|------|--------|------------|
-| Limited development time | High | Prioritize MVP features |
-| Beginner team members | Medium | Clear architecture and documentation |
-| Integration conflicts | Medium | Early API contract definition |
-| Scope expansion | High | Freeze requirements before implementation |
-| Security vulnerabilities | Medium | Follow secure coding practices |
-| Deployment issues | Medium | Continuous testing during development |
+| Risk                     | Impact | Mitigation                                |
+| ------------------------ | ------ | ----------------------------------------- |
+| Limited development time | High   | Prioritize MVP features                   |
+| Beginner team members    | Medium | Clear architecture and documentation      |
+| Integration conflicts    | Medium | Early API contract definition             |
+| Scope expansion          | High   | Freeze requirements before implementation |
+| Security vulnerabilities | Medium | Follow secure coding practices            |
+| Deployment issues        | Medium | Continuous testing during development     |
 
 ---
 
@@ -483,37 +483,37 @@ The Executive Summary provides a high-level overview of the project.
 
 The remaining documents describe the project in greater technical detail.
 
-| Document | Purpose |
-|----------|---------|
-| 01 – Executive Summary | Project overview |
+| Document                                 | Purpose                                    |
+| ---------------------------------------- | ------------------------------------------ |
+| 01 – Executive Summary                   | Project overview                           |
 | 02 – Software Requirements Specification | Functional and non-functional requirements |
-| 03 – Backend Architecture | System architecture and backend design |
-| 04 – Database Design | Database schema and data model |
-| 05 – API & Authentication | API specification and authentication |
-| 06 – Security & Deployment | Security architecture and deployment |
-| 07 – Development Guide | Development workflow and coding standards |
+| 03 – Backend Architecture                | System architecture and backend design     |
+| 04 – Database Design                     | Database schema and data model             |
+| 05 – API & Authentication                | API specification and authentication       |
+| 06 – Security & Deployment               | Security architecture and deployment       |
+| 07 – Development Guide                   | Development workflow and coding standards  |
 
 ---
 
 # 16. Glossary
 
-| Term | Definition |
-|------|------------|
-| API | Application Programming Interface |
-| Authentication | Verification of user identity |
-| Authorization | Permission to access resources |
-| Backend | Server-side application |
-| CORS | Cross-Origin Resource Sharing |
-| DTO | Data Transfer Object |
-| JWT | JSON Web Token |
-| Middleware | Request processing component |
-| ORM | Object Relational Mapper |
-| PostgreSQL | Relational database management system |
-| Prisma | Type-safe ORM for Node.js |
-| REST | Representational State Transfer |
-| Rule Engine | Deterministic evaluation component |
-| TypeScript | Strongly typed superset of JavaScript |
-| Zod | Runtime validation library |
+| Term           | Definition                            |
+| -------------- | ------------------------------------- |
+| API            | Application Programming Interface     |
+| Authentication | Verification of user identity         |
+| Authorization  | Permission to access resources        |
+| Backend        | Server-side application               |
+| CORS           | Cross-Origin Resource Sharing         |
+| DTO            | Data Transfer Object                  |
+| JWT            | JSON Web Token                        |
+| Middleware     | Request processing component          |
+| ORM            | Object Relational Mapper              |
+| PostgreSQL     | Relational database management system |
+| Prisma         | Type-safe ORM for Node.js             |
+| REST           | Representational State Transfer       |
+| Rule Engine    | Deterministic evaluation component    |
+| TypeScript     | Strongly typed superset of JavaScript |
+| Zod            | Runtime validation library            |
 
 ---
 

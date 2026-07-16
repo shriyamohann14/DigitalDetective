@@ -18,9 +18,9 @@
 
 # Revision History
 
-| Version | Date | Author | Description |
-|----------|------|--------|-------------|
-| 1.0.0 | July 2026 | Digital Detective Team | Initial Release |
+| Version | Date      | Author                 | Description     |
+| ------- | --------- | ---------------------- | --------------- |
+| 1.0.0   | July 2026 | Digital Detective Team | Initial Release |
 
 ---
 
@@ -215,16 +215,16 @@ Database credentials are stored only in environment variables.
 
 The backend protects against common web vulnerabilities.
 
-| Threat | Protection |
-|---------|------------|
-| SQL Injection | Prisma ORM |
-| Cross-Site Scripting | Input validation and output encoding |
-| Cross-Site Request Forgery | Token-based authentication |
-| Brute Force | Rate limiting |
-| Broken Authentication | JWT + bcrypt |
-| Broken Authorization | Ownership validation |
-| Information Disclosure | Generic error responses |
-| Insecure Configuration | Environment variables |
+| Threat                     | Protection                           |
+| -------------------------- | ------------------------------------ |
+| SQL Injection              | Prisma ORM                           |
+| Cross-Site Scripting       | Input validation and output encoding |
+| Cross-Site Request Forgery | Token-based authentication           |
+| Brute Force                | Rate limiting                        |
+| Broken Authentication      | JWT + bcrypt                         |
+| Broken Authorization       | Ownership validation                 |
+| Information Disclosure     | Generic error responses              |
+| Insecure Configuration     | Environment variables                |
 
 ---
 

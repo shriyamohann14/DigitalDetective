@@ -14,7 +14,8 @@ interface FeedbackTemplate {
 const TEMPLATES: FeedbackTemplate[] = [
   {
     ruleId: "sourceMetadataCheckedRule",
-    onFullCredit: () => "You checked every available source for author and publish date before relying on it.",
+    onFullCredit: () =>
+      "You checked every available source for author and publish date before relying on it.",
     onPartialOrZero: (r) =>
       `You checked ${r.traceData?.checked ?? 0} of ${r.traceData?.totalSources ?? 0} available sources for basic credibility signals before referencing them.`,
   },
@@ -39,12 +40,14 @@ const TEMPLATES: FeedbackTemplate[] = [
   {
     ruleId: "contextDateCheckRule",
     onFullCredit: () => "You considered when sources were published, not just what they said.",
-    onPartialOrZero: () => "Checking publish dates and context can change how a piece of evidence should be read.",
+    onPartialOrZero: () =>
+      "Checking publish dates and context can change how a piece of evidence should be read.",
   },
   {
     ruleId: "causalReasoningRule",
     onFullCredit: () => "Your justification explains why the evidence supports your conclusion.",
-    onPartialOrZero: () => "Your justification could more clearly explain why the evidence leads to your conclusion.",
+    onPartialOrZero: () =>
+      "Your justification could more clearly explain why the evidence leads to your conclusion.",
   },
   {
     ruleId: "counterConsiderationRule",
@@ -54,14 +57,18 @@ const TEMPLATES: FeedbackTemplate[] = [
   },
   {
     ruleId: "skepticismMarkerRule",
-    onFullCredit: () => "You questioned or specifically named sources rather than treating them as automatically credible.",
-    onPartialOrZero: () => "Naming and questioning specific sources in your justification shows stronger critical thinking.",
+    onFullCredit: () =>
+      "You questioned or specifically named sources rather than treating them as automatically credible.",
+    onPartialOrZero: () =>
+      "Naming and questioning specific sources in your justification shows stronger critical thinking.",
   },
 ];
 
 export function feedbackForRule(result: RuleResult): string {
   const template = TEMPLATES.find((t) => t.ruleId === result.ruleId);
-  if (!template) return result.trace; // fallback: raw trace string, still deterministic
+  if (!template) {
+    return result.trace;
+  } // fallback: raw trace string, still deterministic
   return result.points >= result.maxPoints && result.maxPoints > 0
     ? template.onFullCredit(result)
     : template.onPartialOrZero(result);

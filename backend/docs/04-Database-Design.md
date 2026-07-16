@@ -18,9 +18,9 @@
 
 # Revision History
 
-| Version | Date | Author | Description |
-|----------|------|--------|-------------|
-| 1.0.0 | July 2026 | Digital Detective Team | Initial Release |
+| Version | Date      | Author                 | Description     |
+| ------- | --------- | ---------------------- | --------------- |
+| 1.0.0   | July 2026 | Digital Detective Team | Initial Release |
 
 ---
 
@@ -347,20 +347,20 @@ This hierarchy separates educational content from player-generated data.
 
 The following entities form the foundation of the database.
 
-| Entity | Purpose |
-|---------|---------|
-| User | Stores player accounts |
-| Session | Stores authentication sessions |
-| Case | Investigation collections |
-| Mission | Individual investigation tasks |
-| Evidence | Investigation evidence |
-| Dialogue | Character conversations |
-| Timeline | Chronological investigation events |
-| MissionAttempt | Active investigation instance |
-| ActionLog | Recorded player actions |
-| InvestigationReport | Generated investigation report |
-| Progress | Player progression |
-| Leaderboard | Ranking information |
+| Entity              | Purpose                            |
+| ------------------- | ---------------------------------- |
+| User                | Stores player accounts             |
+| Session             | Stores authentication sessions     |
+| Case                | Investigation collections          |
+| Mission             | Individual investigation tasks     |
+| Evidence            | Investigation evidence             |
+| Dialogue            | Character conversations            |
+| Timeline            | Chronological investigation events |
+| MissionAttempt      | Active investigation instance      |
+| ActionLog           | Recorded player actions            |
+| InvestigationReport | Generated investigation report     |
+| Progress            | Player progression                 |
+| Leaderboard         | Ranking information                |
 
 Each entity has a single responsibility and participates in well-defined relationships with other entities.
 
@@ -711,20 +711,20 @@ Case
 
 ## Cardinality
 
-| Parent | Child | Relationship |
-|---------|-------|--------------|
-| User | Session | One-to-Many |
-| User | MissionAttempt | One-to-Many |
-| User | Progress | One-to-One |
-| User | InvestigationReport | One-to-Many |
-| User | Leaderboard | One-to-One |
-| Case | Mission | One-to-Many |
-| Mission | Evidence | One-to-Many |
-| Mission | Dialogue | One-to-Many |
-| Mission | Timeline | One-to-Many |
-| Mission | MissionAttempt | One-to-Many |
-| MissionAttempt | ActionLog | One-to-Many |
-| MissionAttempt | InvestigationReport | One-to-One |
+| Parent         | Child               | Relationship |
+| -------------- | ------------------- | ------------ |
+| User           | Session             | One-to-Many  |
+| User           | MissionAttempt      | One-to-Many  |
+| User           | Progress            | One-to-One   |
+| User           | InvestigationReport | One-to-Many  |
+| User           | Leaderboard         | One-to-One   |
+| Case           | Mission             | One-to-Many  |
+| Mission        | Evidence            | One-to-Many  |
+| Mission        | Dialogue            | One-to-Many  |
+| Mission        | Timeline            | One-to-Many  |
+| Mission        | MissionAttempt      | One-to-Many  |
+| MissionAttempt | ActionLog           | One-to-Many  |
+| MissionAttempt | InvestigationReport | One-to-One   |
 
 ---
 
@@ -803,14 +803,14 @@ Composite indexes should be used where queries commonly filter on multiple colum
 
 Relationships use controlled cascade behavior.
 
-| Operation | Strategy |
-|-----------|----------|
-| Delete User | Restrict or Soft Delete |
-| Delete Case | Restrict |
-| Delete Mission | Cascade to educational content only |
-| Delete Mission Attempt | Restrict |
-| Delete Investigation Report | Restrict |
-| Delete Action Log | Cascade with Mission Attempt if appropriate |
+| Operation                   | Strategy                                    |
+| --------------------------- | ------------------------------------------- |
+| Delete User                 | Restrict or Soft Delete                     |
+| Delete Case                 | Restrict                                    |
+| Delete Mission              | Cascade to educational content only         |
+| Delete Mission Attempt      | Restrict                                    |
+| Delete Investigation Report | Restrict                                    |
+| Delete Action Log           | Cascade with Mission Attempt if appropriate |
 
 Investigation history should not be removed unintentionally.
 

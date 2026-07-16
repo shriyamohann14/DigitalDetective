@@ -18,9 +18,9 @@
 
 # Revision History
 
-| Version | Date | Author | Description |
-|----------|------|--------|-------------|
-| 1.0.0 | July 2026 | Digital Detective Team | Initial Release |
+| Version | Date      | Author                 | Description     |
+| ------- | --------- | ---------------------- | --------------- |
+| 1.0.0   | July 2026 | Digital Detective Team | Initial Release |
 
 ---
 
@@ -105,13 +105,13 @@ These features may be considered in future releases.
 
 The project involves multiple stakeholder groups.
 
-| Stakeholder | Responsibility |
-|-------------|----------------|
-| Players | Use the investigation platform |
-| Development Team | Design, implement, and maintain the system |
-| Project Supervisor | Review project progress and evaluate deliverables |
-| University | Academic evaluation |
-| Future Contributors | Extend and maintain the project |
+| Stakeholder         | Responsibility                                    |
+| ------------------- | ------------------------------------------------- |
+| Players             | Use the investigation platform                    |
+| Development Team    | Design, implement, and maintain the system        |
+| Project Supervisor  | Review project progress and evaluate deliverables |
+| University          | Academic evaluation                               |
+| Future Contributors | Extend and maintain the project                   |
 
 ---
 
@@ -841,46 +841,46 @@ The project will be accepted when the following conditions are satisfied.
 
 # 15. Requirement Prioritization
 
-| Priority | Description |
-|----------|-------------|
-| Must Have | Authentication |
-| Must Have | Investigation Engine |
-| Must Have | Rule Engine |
-| Must Have | REST API |
-| Must Have | PostgreSQL Database |
-| Must Have | Progress Tracking |
-| Must Have | Investigation Reports |
-| Must Have | Security Controls |
-| Should Have | Leaderboard |
+| Priority    | Description                    |
+| ----------- | ------------------------------ |
+| Must Have   | Authentication                 |
+| Must Have   | Investigation Engine           |
+| Must Have   | Rule Engine                    |
+| Must Have   | REST API                       |
+| Must Have   | PostgreSQL Database            |
+| Must Have   | Progress Tracking              |
+| Must Have   | Investigation Reports          |
+| Must Have   | Security Controls              |
+| Should Have | Leaderboard                    |
 | Should Have | Administrative Case Management |
-| Could Have | Advanced Analytics |
-| Could Have | Additional Investigation Cases |
-| Future | Multiplayer |
-| Future | Mobile Application |
-| Future | AI-Assisted Content Creation |
+| Could Have  | Advanced Analytics             |
+| Could Have  | Additional Investigation Cases |
+| Future      | Multiplayer                    |
+| Future      | Mobile Application             |
+| Future      | AI-Assisted Content Creation   |
 
 ---
 
 # 16. Requirement Traceability Matrix
 
-| Requirement | Related Module |
-|------------|----------------|
-| FR-01 | Authentication |
-| FR-02 | Authentication |
-| FR-03 | Case Management |
-| FR-04 | Mission Management |
-| FR-05 | Evidence System |
-| FR-06 | Action Logger |
-| FR-07 | Investigation Engine |
-| FR-08 | Report Generator |
-| FR-09 | Progress Module |
-| FR-10 | Leaderboard |
-| NFR-01 | Backend Architecture |
-| NFR-02 | Database |
-| NFR-03 | Project Structure |
-| NFR-04 | Modular Architecture |
-| NFR-05 | Security Layer |
-| NFR-06 | Frontend |
+| Requirement | Related Module       |
+| ----------- | -------------------- |
+| FR-01       | Authentication       |
+| FR-02       | Authentication       |
+| FR-03       | Case Management      |
+| FR-04       | Mission Management   |
+| FR-05       | Evidence System      |
+| FR-06       | Action Logger        |
+| FR-07       | Investigation Engine |
+| FR-08       | Report Generator     |
+| FR-09       | Progress Module      |
+| FR-10       | Leaderboard          |
+| NFR-01      | Backend Architecture |
+| NFR-02      | Database             |
+| NFR-03      | Project Structure    |
+| NFR-04      | Modular Architecture |
+| NFR-05      | Security Layer       |
+| NFR-06      | Frontend             |
 
 ---
 

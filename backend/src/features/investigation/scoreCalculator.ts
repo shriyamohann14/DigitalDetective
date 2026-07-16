@@ -6,7 +6,9 @@ import type { CategoryScoreOutput } from "../../engine/EngineTypes";
  * auditable and unit-testable (FR-REPORT-06).
  */
 export function calculateAggregateScore(categoryScores: CategoryScoreOutput[]): number {
-  if (categoryScores.length === 0) return 0;
+  if (categoryScores.length === 0) {
+    return 0;
+  }
   const total = categoryScores.reduce((acc, c) => acc + c.score, 0);
   return Math.round(total / categoryScores.length);
 }

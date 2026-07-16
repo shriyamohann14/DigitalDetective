@@ -26,7 +26,14 @@ export const COUNTER_CONSIDERATION_MARKERS = [
   "but it's worth noting",
 ];
 
-export const HEDGING_MARKERS = ["might", "could", "it's unclear", "not certain", "possibly", "may be"];
+export const HEDGING_MARKERS = [
+  "might",
+  "could",
+  "it's unclear",
+  "not certain",
+  "possibly",
+  "may be",
+];
 
 export const COMMON_PASSWORD_DENYLIST = new Set([
   "password",

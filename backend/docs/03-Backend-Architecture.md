@@ -18,9 +18,9 @@
 
 # Revision History
 
-| Version | Date | Author | Description |
-|----------|------|--------|-------------|
-| 1.0.0 | July 2026 | Digital Detective Team | Initial Release |
+| Version | Date      | Author                 | Description     |
+| ------- | --------- | ---------------------- | --------------- |
+| 1.0.0   | July 2026 | Digital Detective Team | Initial Release |
 
 ---
 
@@ -1452,20 +1452,20 @@ src/features/investigation/
 
 Each folder has a single purpose.
 
-| Folder | Responsibility |
-|---------|----------------|
-| config | Application configuration |
-| database | Database connection and Prisma client |
-| engine | Investigation and Rule Engine |
-| features | Feature modules |
-| logger | Logging implementation |
-| middleware | Request processing |
-| routes | Route registration |
-| security | Security utilities |
-| shared | Reusable project components |
-| prisma | Database schema and migrations |
-| tests | Automated testing |
-| docs | Project documentation |
+| Folder     | Responsibility                        |
+| ---------- | ------------------------------------- |
+| config     | Application configuration             |
+| database   | Database connection and Prisma client |
+| engine     | Investigation and Rule Engine         |
+| features   | Feature modules                       |
+| logger     | Logging implementation                |
+| middleware | Request processing                    |
+| routes     | Route registration                    |
+| security   | Security utilities                    |
+| shared     | Reusable project components           |
+| prisma     | Database schema and migrations        |
+| tests      | Automated testing                     |
+| docs       | Project documentation                 |
 
 No folder should contain unrelated functionality.
 
@@ -1716,20 +1716,20 @@ Developers should avoid implementing functionality before its architecture and A
 
 The following decisions are considered permanent for Version 1.0.
 
-| Decision | Rationale |
-|----------|-----------|
-| Feature-Based Architecture | Improves maintainability and modularity |
-| Layered Architecture | Separates responsibilities |
-| Express.js | Lightweight and widely supported |
-| TypeScript | Strong type safety |
-| PostgreSQL | Reliable relational database |
-| Prisma | Type-safe ORM |
-| JWT Authentication | Stateless authentication |
-| bcrypt | Secure password hashing |
-| Zod | Runtime validation |
-| Deterministic Rule Engine | Transparent and reproducible evaluation |
-| Backend-Authoritative Scoring | Prevents score manipulation |
-| REST API | Simple client-server communication |
+| Decision                      | Rationale                               |
+| ----------------------------- | --------------------------------------- |
+| Feature-Based Architecture    | Improves maintainability and modularity |
+| Layered Architecture          | Separates responsibilities              |
+| Express.js                    | Lightweight and widely supported        |
+| TypeScript                    | Strong type safety                      |
+| PostgreSQL                    | Reliable relational database            |
+| Prisma                        | Type-safe ORM                           |
+| JWT Authentication            | Stateless authentication                |
+| bcrypt                        | Secure password hashing                 |
+| Zod                           | Runtime validation                      |
+| Deterministic Rule Engine     | Transparent and reproducible evaluation |
+| Backend-Authoritative Scoring | Prevents score manipulation             |
+| REST API                      | Simple client-server communication      |
 
 These decisions should remain unchanged unless there is a compelling architectural reason to revise them.
 

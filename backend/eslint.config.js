@@ -2,12 +2,7 @@ const tseslint = require("typescript-eslint");
 
 module.exports = tseslint.config(
   {
-    ignores: [
-      "dist/**",
-      "coverage/**",
-      "node_modules/**",
-      "prisma/migrations/**"
-    ]
+    ignores: ["dist/**", "coverage/**", "node_modules/**", "prisma/migrations/**"],
   },
 
   ...tseslint.configs.recommended,
@@ -16,8 +11,8 @@ module.exports = tseslint.config(
     languageOptions: {
       parserOptions: {
         project: "./tsconfig.json",
-        tsconfigRootDir: __dirname
-      }
+        tsconfigRootDir: __dirname,
+      },
     },
 
     rules: {
@@ -26,9 +21,9 @@ module.exports = tseslint.config(
       "@typescript-eslint/no-unused-vars": [
         "error",
         {
-          "argsIgnorePattern": "^_",
-          "varsIgnorePattern": "^_"
-        }
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+        },
       ],
 
       "@typescript-eslint/no-explicit-any": "warn",
@@ -41,31 +36,22 @@ module.exports = tseslint.config(
 
       "@typescript-eslint/no-misused-promises": "error",
 
-      "curly": [
-        "error",
-        "all"
-      ],
+      curly: ["error", "all"],
 
-      "eqeqeq": [
-        "error",
-        "always"
-      ],
+      eqeqeq: ["error", "always"],
 
       "no-console": [
         "warn",
         {
-          "allow": [
-            "warn",
-            "error"
-          ]
-        }
+          allow: ["warn", "error"],
+        },
       ],
 
       "no-var": "error",
 
       "prefer-const": "error",
 
-      "no-duplicate-imports": "error"
-    }
-  }
+      "no-duplicate-imports": "error",
+    },
+  },
 );

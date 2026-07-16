@@ -24,7 +24,9 @@ function scoreForCategory(results: RuleResult[]): number {
   const scoreable = results.filter((r) => r.maxPoints > 0);
   const earned = sum(scoreable.map((r) => r.points));
   const available = sum(scoreable.map((r) => r.maxPoints));
-  if (available === 0) return SCORE_BOUNDS.MAX;
+  if (available === 0) {
+    return SCORE_BOUNDS.MAX;
+  }
   return Math.round((earned / available) * 100);
 }
 
