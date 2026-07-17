@@ -1,8 +1,7 @@
 import pinoHttp from "pino-http";
-import pino from "pino";
 
-import { loggerConfig } from "../config/logger";
+import { requestLogger } from "../logger/request.logger";
 
 export const requestLoggerMiddleware = pinoHttp({
-  logger: pino(loggerConfig),
+  logger: requestLogger,
 });
