@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { LeaderboardController } from './leaderboard.controller';
-import { authenticateJWT } from '../../middlewares/auth.middleware';
+import { authenticateJWT } from '../../middleware/auth.middleware';
 
 const router = Router();
 const controller = new LeaderboardController();

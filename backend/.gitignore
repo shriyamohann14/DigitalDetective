@@ -7,7 +7,9 @@ coverage/
 *.tsbuildinfo
 
 # Environment Files
-.env
+
+
+
 .env.*
 !.env.example
 
