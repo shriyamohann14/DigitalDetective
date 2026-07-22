@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { UserController } from './user.controller';
 import { updateProfileSchema } from './user.validator';
-import { authenticateJWT } from '../../middlewares/auth.middleware';
+import { authenticateJWT } from '../../middleware/auth.middleware';
 // Updated import to match your filename and function name
-import { validation } from '../../middlewares/validation.middleware';
+import { validation } from '../../middleware/validation.middleware';
 
 const router = Router();
 const controller = new UserController();

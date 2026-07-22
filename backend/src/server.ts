@@ -20,7 +20,7 @@ async function bootstrap(): Promise<void> {
         "Server started successfully",
       );
     });
-  } catch (error) {
+  } catch (error) { 
     errorLogger.error(
       {
         error,
